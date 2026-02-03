@@ -12,17 +12,19 @@ warnings.filterwarnings("ignore", category=SyntaxWarning, module="pysbd")
 os.makedirs('output', exist_ok=True)
 
 requirements = """
-A simple account management system for a trading simulation platform.
-The system should allow users to create an account, deposit funds, and withdraw funds.
-The system should allow users to record that they have bought or sold shares, providing a quantity.
-The system should calculate the total value of the user's portfolio, and the profit or loss from the initial deposit.
-The system should be able to report the holdings of the user at any point in time.
-The system should be able to report the profit or loss of the user at any point in time.
-The system should be able to list the transactions that the user has made over time.
-The system should prevent the user from withdrawing funds that would leave them with a negative balance, or
- from buying more shares than they can afford, or selling shares that they don't have.
- The system has access to a function get_share_price(symbol) which returns the current price of a share, and includes a test implementation that returns fixed prices for AAPL, TSLA, GOOGL.
+Um sistema simples de gerenciamento de contas para uma plataforma de simulação de negociações.
+O sistema deve permitir que usuários criem uma conta, depositem fundos e realizem saques.
+O sistema deve permitir que usuários registrem a compra ou venda de ações, informando uma quantidade.
+O sistema deve calcular o valor total da carteira do usuário e o lucro ou prejuízo em relação ao depósito inicial.
+O sistema deve ser capaz de informar as posições (holdings) do usuário a qualquer momento.
+O sistema deve ser capaz de informar o lucro ou prejuízo do usuário a qualquer momento.
+O sistema deve ser capaz de listar as transações realizadas pelo usuário ao longo do tempo.
+O sistema deve impedir que o usuário saque valores que deixariam o saldo negativo,
+que compre mais ações do que pode pagar, ou que venda ações que não possui.
+O sistema tem acesso a uma função get_share_price(symbol), que retorna o preço atual de uma ação,
+e inclui uma implementação de teste que retorna preços fixos para BBAS3, BTC e XPML11.
 """
+
 module_name = "accounts.py"
 class_name = "Account"
 

@@ -1,7 +1,35 @@
 # src/financial_researcher/crew.py
 from crewai import Agent, Crew, Process, Task
 from crewai.project import CrewBase, agent, crew, task
-from crewai_tools import SerperDevTool
+# from crewai_tools import TavilySearchTool
+
+
+import os
+from tavily import TavilyClient
+from crewai.tools import tool
+
+tavily = TavilyClient(api_key=os.getenv('TAVILY_API_KEY'))
+
+@tool("Web searcher from tavily")
+def TavilySearchTool(query: str) -> str:
+    """Search the web using Tavily (optimized for LLMs).
+    Args:
+        query: The search query.
+        max_results: Max results to return
+    """
+    response = tavily.search(
+        query=query,
+        search_depth='advanced',  # ou "advanced"
+        include_answer=True,        # retorna um resumo gerado por LLM
+        max_results=1,
+    )
+
+    results = [
+        f"- {r['content']} [{r['url']}]"
+        for r in response["results"]
+    ]
+    return "\n".join(results)
+
 
 @CrewBase
 class ResearchCrew():
@@ -12,7 +40,7 @@ class ResearchCrew():
         return Agent(
             config=self.agents_config['researcher'],
             verbose=True,
-            tools=[SerperDevTool()]
+            tools=[TavilySearchTool],
         )
 
     @agent

@@ -1,22 +1,25 @@
 design_task:
   description: >
-    Take the high level requirements described here and prepare a detailed design for the engineer;
-    everything should be in 1 python module, but outline the classes and methods in the module.
-    Here are the requirements: {requirements}
-    IMPORTANT: Only output the design in markdown format, laying out in detail the classes and functions in the module, describing the functionality.
+    Transformar os requisitos de alto nível aqui descritos em um design detalhado para o engenheiro;
+    tudo deve estar em um único módulo Python, mas descreva as classes e métodos dentro do módulo.
+    Aqui estão os requisitos: {requirements}
+    IMPORTANTE: Produza somente o design em formato markdown, detalhando as classes e funções do módulo
+    e descrevendo sua funcionalidade.
   expected_output: >
-    A detailed design for the engineer, identifying the classes and functions in the module.
+    Um design detalhado para o engenheiro, identificando as classes e funções do módulo.
   agent: engineering_lead
   output_file: output/{module_name}_design.md
 
 code_task:
   description: >
-    Write a python module that implements the design described by the engineering lead, in order to achieve the requirements.
-    Here are the requirements: {requirements}
+    Escrever um módulo Python que implemente o design descrito pelo líder de engenharia,
+    de forma a atender aos requisitos.
+    Aqui estão os requisitos: {requirements}
   expected_output: >
-    A python module that implements the design and achieves the requirements.
-    IMPORTANT: Output ONLY the raw Python code without any markdown formatting, code block delimiters, or backticks.
-    The output should be valid Python code that can be directly saved to a file and executed.
+    Um módulo Python que implemente o design e atenda aos requisitos.
+    IMPORTANTE: Produzir SOMENTE o código Python cru, sem formatação markdown,
+    sem delimitadores de blocos de código ou crases.
+    A saída deve ser código Python válido que possa ser salvo diretamente em um arquivo e executado.
   agent: backend_engineer
   context:
     - design_task
@@ -24,14 +27,16 @@ code_task:
 
 frontend_task:
   description: >
-    Write a gradio UI in a module app.py that demonstrates the given backend class in {module_name}.
-    Assume there is only 1 user, and keep the UI very simple indeed - just a prototype or demo.
-    Here are the requirements: {requirements}
+    Escrever uma interface Gradio em um módulo app.py que demonstre a classe backend existente em {module_name}.
+    Assuma que há apenas 1 usuário e mantenha a UI extremamente simples — apenas um protótipo/demonstração.
+    Aqui estão os requisitos: {requirements}
   expected_output: >
-    A gradio UI in module app.py that demonstrates the given backend class.
-    The file should be ready so that it can be run as-is, in the same directory as the backend module, and it should import the backend class from {module_name}.
-    IMPORTANT: Output ONLY the raw Python code without any markdown formatting, code block delimiters, or backticks.
-    The output should be valid Python code that can be directly saved to a file and executed.
+    Uma interface Gradio no módulo app.py que demonstre a classe backend.
+    O arquivo deve estar pronto para execução imediata, no mesmo diretório que o módulo backend,
+    e deve importar a classe backend de {module_name}.
+    IMPORTANTE: Produzir SOMENTE o código Python cru, sem formatação markdown,
+    sem delimitadores de blocos de código ou crases.
+    A saída deve ser código Python válido que possa ser salvo diretamente em um arquivo e executado.
   agent: frontend_engineer
   context:
     - code_task
@@ -39,11 +44,13 @@ frontend_task:
 
 test_task:
   description: >
-    Write unit tests for the given backend module {module_name} and create a test_{module_name} in the same directory as the backend module.
+    Escrever testes unitários para o módulo backend {module_name} e criar um arquivo test_{module_name}
+    no mesmo diretório do módulo backend.
   expected_output: >
-    A test_{module_name} module that tests the given backend module.
-    IMPORTANT: Output ONLY the raw Python code without any markdown formatting, code block delimiters, or backticks.
-    The output should be valid Python code that can be directly saved to a file and executed.
+    Um módulo test_{module_name} que teste o módulo backend fornecido.
+    IMPORTANTE: Produzir SOMENTE o código Python cru, sem formatação markdown,
+    sem delimitadores de blocos de código ou crases.
+    A saída deve ser código Python válido que possa ser salvo diretamente em um arquivo e executado.
   agent: test_engineer
   context:
     - code_task

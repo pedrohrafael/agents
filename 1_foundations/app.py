@@ -77,8 +77,8 @@ class Me:
 
     def __init__(self):
         self.openai = OpenAI()
-        self.name = "Ed Donner"
-        reader = PdfReader("me/linkedin.pdf")
+        self.name = "Pedro H"
+        reader = PdfReader("me/summary.pdf")
         self.linkedin = ""
         for page in reader.pages:
             text = page.extract_text()

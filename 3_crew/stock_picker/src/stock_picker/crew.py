@@ -4,30 +4,35 @@ from crewai_tools import SerperDevTool
 from pydantic import BaseModel, Field
 from typing import List
 from .tools.push_tool import PushNotificationTool
+from .tools.web_search_tool import TavilySearchTool
 from crewai.memory import LongTermMemory, ShortTermMemory, EntityMemory
 from crewai.memory.storage.rag_storage import RAGStorage
 from crewai.memory.storage.ltm_sqlite_storage import LTMSQLiteStorage
 
 class TrendingCompany(BaseModel):
-    """ A company that is in the news and attracting attention """
-    name: str = Field(description="Company name")
-    ticker: str = Field(description="Stock ticker symbol")
-    reason: str = Field(description="Reason this company is trending in the news")
+    """ Uma empresa que está nas notícias e atraindo atenção """
+    name: str = Field(description="Nome da empresa")
+    ticker: str = Field(description="Símbolo do ticker da ação")
+    reason: str = Field(description="Motivo pelo qual esta empresa está em destaque nas notícias")
+
 
 class TrendingCompanyList(BaseModel):
-    """ List of multiple trending companies that are in the news """
-    companies: List[TrendingCompany] = Field(description="List of companies trending in the news")
+    """ Lista de várias empresas em destaque nas notícias """
+    companies: List[TrendingCompany] = Field(description="Lista de empresas em alta nas notícias")
+
 
 class TrendingCompanyResearch(BaseModel):
-    """ Detailed research on a company """
-    name: str = Field(description="Company name")
-    market_position: str = Field(description="Current market position and competitive analysis")
-    future_outlook: str = Field(description="Future outlook and growth prospects")
-    investment_potential: str = Field(description="Investment potential and suitability for investment")
+    """ Pesquisa detalhada sobre uma empresa """
+    name: str = Field(description="Nome da empresa")
+    market_position: str = Field(description="Posição atual no mercado e análise competitiva")
+    future_outlook: str = Field(description="Perspectivas futuras e potencial de crescimento")
+    investment_potential: str = Field(description="Potencial de investimento e adequação para investimento")
+
 
 class TrendingCompanyResearchList(BaseModel):
-    """ A list of detailed research on all the companies """
-    research_list: List[TrendingCompanyResearch] = Field(description="Comprehensive research on all trending companies")
+    """ Lista de pesquisas detalhadas sobre todas as empresas """
+    research_list: List[TrendingCompanyResearch] = Field(description="Pesquisa abrangente sobre todas as empresas em destaque")
+
 
 
 @CrewBase
@@ -40,12 +45,12 @@ class StockPicker():
     @agent
     def trending_company_finder(self) -> Agent:
         return Agent(config=self.agents_config['trending_company_finder'],
-                     tools=[SerperDevTool()], memory=True)
+                     tools=[TavilySearchTool()], memory=True)
     
     @agent
     def financial_researcher(self) -> Agent:
         return Agent(config=self.agents_config['financial_researcher'], 
-                     tools=[SerperDevTool()])
+                     tools=[TavilySearchTool()])
 
     @agent
     def stock_picker(self) -> Agent:

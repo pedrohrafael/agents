@@ -2,6 +2,6 @@ coding_task:
   description: >
     Write python code to achieve this: {assignment}
   expected_output: >
-    A text file that includes the code itself, along with the output of the code.
+    A text file that includes only the code itself used.    
   agent: coder
-  output_file: output/code_and_output.txt
+  output_file: output/code.py
